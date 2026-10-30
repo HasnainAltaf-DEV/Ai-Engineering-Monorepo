@@ -1,0 +1,25 @@
+ACTIVATION FUNCTIONS IN DEEP LEARNING
+
+1. Step=DONE
+2. Sigmoid=DONE
+3. Tanh=DONE
+4. ReLU=DONE
+5. Leaky ReLU=DONE
+6. Softmax=DONE
+
+COMMON LOSS FUNCTIONS
+
+Mean Squared Error (MSE)=DONE
+Mean Absolute Error (MAE)=DONE
+Binary Cross-Entropy (BCE)=DONE
+Categorical Cross-Entropy= DONE
+Sparse Categorical Cross-Entropy= DONE
+Hinge Loss=DONE
+Huber Loss=DONE
+Kullback-Leibler Divergence (KL Divergence)=DONE
+
+
+
+OPTIMIZATION FUNCTIONS
+
+(SGD, Adam, RMSProp)= DONE

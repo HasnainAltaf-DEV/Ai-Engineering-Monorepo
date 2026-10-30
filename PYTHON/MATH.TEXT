@@ -1,0 +1,341 @@
+| Priority | Math Field     | ML USE                         |
+| -------- | -------------- | ------------------------------ |
+| 1        | Linear Algebra | Data, vectors, matrices        |
+| 2        | Calculus       | Optimization, gradient descent |
+| 3        | Probability    | Predictions, uncertainty       |
+| 4        | Statistics     | Data analysis & evaluation     |
+| 5        | Optimization   | Model training                 |
+
+
+=========BASIC ALGEBRA========
+
+
+
+* Variables
+* Constants
+* Algebraic expressions
+* Equations
+* Inequalities
+* Fractions
+* Ratios
+* Percentages
+* Exponents (powers)
+* Radicals (roots)
+* Logarithms
+* Polynomials
+* Factoring
+* Quadratic equations
+* Simultaneous equations
+* Absolute values
+
+
+
+=====Functions in Algebra=====
+
+* Linear functions
+* Quadratic functions
+* Polynomial functions
+* Exponential functions
+* Logarithmic functions
+
+
+
+====== Graph Topics======
+
+* Coordinate plane
+* x-axis & y-axis
+* Slope
+* Intercepts
+* Graph plotting
+* Domain & range
+
+===== LINEAR ALGEBRA======
+
+
+
+* Scalars
+* Vectors
+* Vector magnitude
+* Unit vectors
+* Dot product
+* Cross product
+* Vector projection
+* Distance between vectors
+* Cosine similarity
+
+====Matrix Topics=====
+
+* Matrices
+* Matrix dimensions
+* Matrix addition
+* Matrix subtraction
+* Matrix multiplication
+* Matrix transpose
+* Identity matrix
+* Inverse matrix
+* Determinants
+
+
+
+======Systems of Equations=====
+
+* Linear systems
+* Matrix representation
+* Gaussian elimination
+
+
+
+=======Advanced Linear Algebra=====
+
+* Eigenvalues
+* Eigenvectors
+* Orthogonality
+* Basis vectors
+* Linear transformations
+* Singular Value Decomposition (SVD)
+
+
+
+=======CALCULUS========
+
+=======Limits & Continuity=====
+
+* Limits
+* Continuity
+* Infinite limits
+
+
+
+========Differentiation=====
+
+* Derivatives
+* Slope of curve
+* Product rule
+* Quotient rule
+* Chain rule
+* Implicit differentiation
+
+
+
+=======Partial Differentiation======
+
+* Partial derivatives
+* Multi-variable derivatives
+* Gradient vectors
+* Jacobian
+* Hessian matrix
+
+======Optimization======
+
+* Minima & maxima
+* Local minima
+* Global minima
+* Critical points
+* Convex functions
+* Concave functions
+
+
+
+=======Gradient Methods=======
+
+* Gradient descent
+* Learning rate
+* Cost functions
+* Optimization curves
+
+
+
+=========Integration========
+
+* Indefinite integration
+* Definite integration
+* Area under curve
+* Multiple integration
+
+
+
+======= PROBABILITY======
+
+======Probability Basics=====
+
+* Events
+* Sample space
+* Probability rules
+* Conditional probability
+* Independent events
+* Dependent events
+
+====== Bayes Probability======
+
+* Bayes theorem
+* Posterior probability
+* Prior probability
+* Likelihood
+
+
+
+=======Random Variables=====
+
+* Discrete random variables
+* Continuous random variables
+
+
+
+=======Probability Distributions======
+
+* Bernoulli distribution
+* Binomial distribution
+* Poisson distribution
+* Uniform distribution
+* Gaussian/Normal distribution
+* Exponential distribution
+
+
+
+======Expected Values=====
+
+* Expectation
+* Variance
+* Standard deviation
+
+
+
+=======STATISTICS======
+
+======Descriptive Statistics=====
+
+* Mean
+* Median
+* Mode
+* Variance
+* Standard deviation
+* Range
+* Percentiles
+
+
+
+======Data Analysis======
+
+* Skewness
+* Kurtosis
+* Outlier detection
+
+
+
+======Correlation Topics=====
+
+* Correlation
+* Pearson correlation
+* Spearman correlation
+
+
+
+======Covariance Topics=====
+
+* Covariance
+* Covariance matrix
+
+---
+
+======Inferential Statistics======
+
+* Sampling
+* Population vs sample
+* Confidence intervals
+* Hypothesis testing
+* Null hypothesis
+* Alternative hypothesis
+* p-values
+* z-test
+* t-test
+* Chi-square test
+
+
+
+======OPTIMIZATION======
+
+## Optimization Basics
+
+* Optimization problems
+* Objective functions
+* Constraints
+
+---
+
+======Convex Optimization=====
+
+* Convex sets
+* Convex functions
+* Local minima
+* Global minima
+
+---
+
+========Advanced Optimization======
+
+* Lagrange multipliers
+* Gradient optimization
+* Stochastic optimization
+
+---
+
+=======INFORMATION THEORY======
+
+
+
+* Information content
+* Entropy
+* Cross entropy
+* KL divergence
+* Mutual information
+
+---
+
+## Probabilistic Estimation
+
+* Maximum Likelihood Estimation (MLE)
+* Maximum A Posteriori (MAP)
+
+---
+
+# ✅ 8️⃣ ADVANCED MATHEMATICS
+
+## Numerical Mathematics
+
+* Numerical optimization
+* Approximation methods
+* Numerical stability
+
+---
+
+## Tensor Mathematics
+
+* Tensors
+* Tensor operations
+* High-dimensional arrays
+
+## Differential Equations
+
+* Ordinary differential equations
+* Dynamic systems
+
+# 🔥 MOST IMPORTANT TOPICS FOR MACHINE LEARNING
+
+# ABSOLUTE CORE
+
+* Algebra
+* Functions & Graphs
+* Vectors
+* Matrices
+* Eigenvectors
+* Derivatives
+* Partial derivatives
+* Gradient descent
+* Probability
+* Gaussian distribution
+* Statistics
+* Covariance
+* Optimization
+* Entropy
+
+

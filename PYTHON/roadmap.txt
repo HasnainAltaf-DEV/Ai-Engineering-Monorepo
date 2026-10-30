@@ -1,0 +1,91 @@
+=======MATH FOR ML=======
+Vectors == DONE
+→ Matrix == DONE
+→ Matrix × Vector == DONE
+→ Mean Centering == DONE
+→ Scaling == DONE
+→ Covariance Matrix == DONE
+→ Determinant == DONE
+→ Eigenvalues/Eigenvectors == DONE
+→ Sort Eigenvalues == DONE
+→ Select Top k == DONE
+
+
+
+======SUPERVISED LEARNING=======              
+====REGRESSION====                           
+Linear Regression == DONE
+Multiple Regression == DONE
+Polynomial Regression == DONE
+Ridge Regression == DONE
+Lasso Regression == DONE
+Elastic Net == DONE
+Decision Tree Regression == DONE
+Random Forest Regression == DONE
+SVR (Support Vector Regression) == DONE
+K-Nearest Neighbors Regressor == DONE
+Gradient Boosting Regression ==
+XGBoost Regression ==
+LightGBM Regression ==
+CatBoost Regression ==
+Bagging Regression ==
+Stacking Regression ==
+Hyperparameter Tuning (Grid Search) ==
+Hyperparameter Tuning (Random Search) ==
+Cross Validation ==
+Feature Engineering ==
+Bias-Variance Tradeoff ==
+Model Deployment Basics ==
+
+
+====CLASSIFICATION====
+Logistic Regression == DONE
+Single-layer Perceptron == DONE
+Stochastic Gradient Descent (SGD) Classifier ==DONE 
+Support Vector Machines (Linear SVM) == DONE
+K-Nearest Neighbours (KNN) == DONE
+Kernel SVM == DONE
+Naive Bayes ==DONE 
+Decision Tree Classification == DONE
+Random Forests == DONE
+Bagging Classifier == DONE
+AdaBoost ==
+Extra Trees Classifier ==
+Voting Classifier ==
+Multi-layer Artificial Neural Networks ==
+
+
+
+=======================UNSUPERVISED LEARNING=====================
+=========CLUSTRING ALGORITHMS==========
+
+K-Means Clustering == DONE
+Hierarchical Clustering == DONE
+DBSCAN (Density-Based Clustering) == DONE
+Mean-Shift Clustering == DONE
+Spectral Clustering == DONE
+Important Additions:
+Gaussian Mixture Models (GMM) == DONE
+OPTICS (Ordering Points To Identify Clustering Structure)
+Birch (Balanced Iterative Reducing and Clustering using Hierarchies) == DONE
+
+========ASSOCIATION  RULE LEARNING ALGORITHMS========
+
+Apriori Algorithm == DONE
+FP-Growth Algorithm == DONE
+Eclat Algorithm == DONE
+Efficient Tree-based Algorithms == DONE
+Important Additions:
+FP-Max Algorithm == DONE
+CHARM Algorithm == DONE
+
+========DIMENSIONALITY REDUCTION ALGORITHMS=========
+
+PCA (Principal Component Analysis) == DONE
+NMF (Non-negative Matrix Factorization) == DONE
+LLE (Locally Linear Embedding) == DONE
+Isomap == DONE
+Important Additions:
+t-SNE (t-Distributed Stochastic Neighbor Embedding)
+UMAP (Uniform Manifold Approximation and Projection) == DONE
+Factor Analysis == DONE
