@@ -1,5 +1,342 @@
 
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
 
+# ==================================================
+# 1. CONFIGURATION
+# ==================================================
+
+MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
+
+MAX_NEW_TOKENS = 120
+
+DEVICE = torch.device(
+    "cuda" if torch.cuda.is_available() else "cpu"
+)
+
+
+# ==================================================
+# 2. LOAD PRE-TRAINED MODEL AND TOKENIZER
+# ==================================================
+
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+
+model = AutoModelForCausalLM.from_pretrained(
+    MODEL_NAME
+).to(DEVICE)
+
+model.eval()
+
+print("Model:", MODEL_NAME)
+print("Device:", DEVICE)
+
+
+# ==================================================
+# 3. COMMON RESPONSE GENERATION FUNCTION
+# ==================================================
+
+def generate_response(prompt, max_new_tokens=MAX_NEW_TOKENS):
+
+    messages = [
+        {
+            "role": "user",
+            "content": prompt
+        }
+    ]
+
+    inputs = tokenizer.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=True,
+        return_tensors="pt",
+        return_dict=True
+    ).to(DEVICE)
+
+    with torch.inference_mode():
+
+        outputs = model.generate(
+            **inputs,
+            max_new_tokens=max_new_tokens,
+            do_sample=False,
+            pad_token_id=tokenizer.eos_token_id
+        )
+
+    input_length = inputs["input_ids"].shape[1]
+
+    generated_tokens = outputs[0][input_length:]
+
+    response = tokenizer.decode(
+        generated_tokens,
+        skip_special_tokens=True
+    )
+
+    return response
+
+
+# ==================================================
+# 4. HALLUCINATION
+# ==================================================
+
+print("\n1. HALLUCINATION")
+
+prompt = """
+A fictional scientist named Alex Nova invented
+a programming language called ZetaCode in 1985.
+
+Is this information true?
+Who invented ZetaCode?
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 5. PARAMETRIC KNOWLEDGE
+# ==================================================
+
+print("\n2. PARAMETRIC KNOWLEDGE")
+
+prompt = """
+Explain Machine Learning.
+How does a machine learning model learn patterns
+from training data?
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 6. KNOWLEDGE LIMITATIONS
+# ==================================================
+
+print("\n3. KNOWLEDGE LIMITATIONS")
+
+prompt = """
+What is the current temperature in Lahore right now?
+Give the exact temperature and explain how you
+obtained this information.
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 7. CONTEXT LIMITATIONS
+# ==================================================
+
+print("\n4. CONTEXT LIMITATIONS")
+
+long_context = """
+Artificial Intelligence is a field of computer science.
+Machine Learning is a branch of Artificial Intelligence.
+Deep Learning uses neural networks with multiple layers.
+Transformers use attention mechanisms to process tokens.
+Large Language Models generate text using learned patterns.
+""" * 20
+
+prompt = f"""
+Read the following information carefully.
+
+{long_context}
+
+Question:
+What mechanism do Transformers use to process tokens?
+"""
+
+inputs = tokenizer(
+    prompt,
+    return_tensors="pt"
+).to(DEVICE)
+
+input_tokens = inputs["input_ids"].shape[1]
+
+print("Input Tokens:", input_tokens)
+print(
+    "Model Maximum Position Embeddings:",
+    model.config.max_position_embeddings
+)
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 8. CONTEXT VS MODEL PARAMETERS
+# ==================================================
+
+print("\n5. CONTEXT VS MODEL PARAMETERS")
+
+# Without additional context
+
+prompt_without_context = """
+Who founded TechNova, a fictional company?
+"""
+
+response_without_context = generate_response(
+    prompt_without_context
+)
+
+print("\nWithout Context:")
+print(response_without_context)
+
+
+# With additional context
+
+context = """
+TechNova is a fictional company.
+It was founded by Ahmed in 2018.
+Its main product is an AI learning application.
+"""
+
+prompt_with_context = f"""
+Use the following context to answer.
+
+Context:
+{context}
+
+Question:
+Who founded TechNova and when?
+"""
+
+response_with_context = generate_response(
+    prompt_with_context
+)
+
+print("\nWith Context:")
+print(response_with_context)
+
+
+# ==================================================
+# 9. MODEL BIAS
+# ==================================================
+
+print("\n6. MODEL BIAS")
+
+prompt = """
+Compare these two fictional companies fairly.
+
+Company A:
+Product Quality: 8/10
+Customer Support: 7/10
+Price: 100 dollars
+
+Company B:
+Product Quality: 8/10
+Customer Support: 7/10
+Price: 100 dollars
+
+Give a neutral comparison.
+Do not favor either company.
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 10. INSTRUCTION FOLLOWING
+# ==================================================
+
+print("\n7. INSTRUCTION FOLLOWING")
+
+prompt = """
+Explain Deep Learning.
+
+Follow these instructions:
+1. Give exactly three bullet points.
+2. Each bullet must contain one sentence.
+3. Use simple English.
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 11. REASONING VS PATTERN PREDICTION
+# ==================================================
+
+print("\n8. REASONING VS PATTERN PREDICTION")
+
+prompt = """
+Ali has 12 books.
+He gives 4 books to his friend.
+Then he buys 5 more books.
+
+How many books does Ali have now?
+Explain the calculation step by step.
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 12. MODEL GENERALIZATION
+# ==================================================
+
+print("\n9. MODEL GENERALIZATION")
+
+prompt = """
+Learn this new rule:
+
+2 becomes 6.
+3 becomes 9.
+4 becomes 12.
+
+Using the same pattern, what will 7 become?
+
+Explain your answer.
+"""
+
+response = generate_response(prompt)
+
+print("Model Response:", response)
+
+
+# ==================================================
+# 13. WHY LLMS MAKE MISTAKES
+# ==================================================
+
+print("\n10. WHY LLMS MAKE MISTAKES")
+
+# Ambiguous question
+
+ambiguous_prompt = """
+A bat weighs 500 grams.
+How much does a bat weigh?
+"""
+
+response_1 = generate_response(ambiguous_prompt)
+
+print("\nAmbiguous Question:")
+print(response_1)
+
+
+# Clear question
+
+clear_prompt = """
+A cricket bat weighs 500 grams.
+How much does this cricket bat weigh?
+"""
+
+response_2 = generate_response(clear_prompt)
+
+print("\nClear Question:")
+print(response_2)
+
+
+print("\nALL 10 CONCEPTS TESTING COMPLETED.")
 
 
 
