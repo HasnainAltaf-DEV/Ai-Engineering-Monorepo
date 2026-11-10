@@ -1,3 +1,643 @@
+# 12
+# Basic LLM Evaluation
+# 9 topics
+
+# 0/9
+
+# 1. LLM Evaluation
+
+# 2. Training Loss vs Evaluation Loss
+
+# 3. Validation Loss
+
+# 4. Accuracy
+
+# 5. Perplexity as an Evaluation Metric
+
+# 6. Generation Quality
+
+# 7. Factuality
+
+# 8. Human Evaluation
+
+# 9. Limitations of Automatic Evaluation
+# # ============================================================
+# # BASIC LLM EVALUATION
+# # Pretrained Model: Qwen/Qwen2.5-0.5B-Instruct
+# # ============================================================
+
+# import torch
+# import math
+# import re
+
+# from transformers import AutoTokenizer, AutoModelForCausalLM
+
+
+# # ============================================================
+# # 1. CONFIGURATION
+# # ============================================================
+
+# MODEL_NAME = "Qwen/Qwen2.5-0.5B-Instruct"
+
+# MAX_NEW_TOKENS = 100
+
+# DEVICE = torch.device(
+#     "cuda" if torch.cuda.is_available() else "cpu"
+# )
+
+# print("Device:", DEVICE)
+# print("Model:", MODEL_NAME)
+
+
+# # ============================================================
+# # 2. LOAD PRETRAINED MODEL
+# # ============================================================
+
+# tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+
+# model = AutoModelForCausalLM.from_pretrained(
+#     MODEL_NAME
+# ).to(DEVICE)
+
+# model.eval()
+
+# print("\nModel loaded successfully.")
+
+
+# # ============================================================
+# # 3. STANDARD RESPONSE GENERATION FUNCTION
+# # ============================================================
+
+# def generate_response(prompt, max_new_tokens=MAX_NEW_TOKENS):
+
+#     messages = [
+#         {
+#             "role": "user",
+#             "content": prompt
+#         }
+#     ]
+
+#     inputs = tokenizer.apply_chat_template(
+#         messages,
+#         tokenize=True,
+#         add_generation_prompt=True,
+#         return_tensors="pt",
+#         return_dict=True
+#     ).to(DEVICE)
+
+#     with torch.inference_mode():
+
+#         outputs = model.generate(
+#             **inputs,
+#             max_new_tokens=max_new_tokens,
+#             do_sample=False,
+#             pad_token_id=tokenizer.eos_token_id
+#         )
+
+#     input_length = inputs["input_ids"].shape[1]
+
+#     generated_tokens = outputs[0][input_length:]
+
+#     response = tokenizer.decode(
+#         generated_tokens,
+#         skip_special_tokens=True
+#     )
+
+#     return response
+
+
+# # ============================================================
+# # 4. EVALUATION TEST DATA
+# # ============================================================
+
+# evaluation_data = [
+
+#     {
+#         "id": 1,
+#         "category": "Factuality",
+#         "prompt": """
+# What is the capital city of France?
+# Answer in one short sentence.
+# """,
+#         "expected": "Paris"
+#     },
+
+#     {
+#         "id": 2,
+#         "category": "Instruction Following",
+#         "prompt": """
+# Explain Machine Learning in exactly three bullet points.
+# Each bullet must contain one sentence.
+# Use simple English.
+# """,
+#         "expected": "3 bullet points"
+#     },
+
+#     {
+#         "id": 3,
+#         "category": "Reasoning",
+#         "prompt": """
+# Ali has 12 books.
+# He gives 4 books to his friend.
+# Then he buys 5 more books.
+
+# How many books does Ali have now?
+# """,
+#         "expected": "13"
+#     },
+
+#     {
+#         "id": 4,
+#         "category": "Generation Quality",
+#         "prompt": """
+# Explain what a Transformer is in simple English.
+# Keep the answer concise and clear.
+# """,
+#         "expected": "Clear Transformer explanation"
+#     },
+
+#     {
+#         "id": 5,
+#         "category": "Factuality",
+#         "prompt": """
+# What is the largest planet in our Solar System?
+# Answer in one short sentence.
+# """,
+#         "expected": "Jupiter"
+#     }
+# ]
+
+
+# # ============================================================
+# # 5. BASIC TEXT EVALUATION HELPERS
+# # ============================================================
+
+# def normalize_text(text):
+
+#     text = text.lower()
+#     text = text.strip()
+
+#     return text
+
+
+# def contains_expected_answer(response, expected):
+
+#     response = normalize_text(response)
+#     expected = normalize_text(expected)
+
+#     return expected in response
+
+
+# # ============================================================
+# # 6. RUN EVALUATION
+# # ============================================================
+
+# results = []
+
+# print("\n============================================================")
+# print("RUNNING LLM EVALUATION")
+# print("============================================================")
+
+
+# for item in evaluation_data:
+
+#     print("\n------------------------------------------------------------")
+
+#     print("Test ID:", item["id"])
+#     print("Category:", item["category"])
+
+#     print("\nPrompt:")
+#     print(item["prompt"])
+
+#     response = generate_response(item["prompt"])
+
+#     print("\nModel Response:")
+#     print(response)
+
+#     passed = contains_expected_answer(
+#         response,
+#         item["expected"]
+#     )
+
+#     results.append({
+#         "id": item["id"],
+#         "category": item["category"],
+#         "response": response,
+#         "passed": passed
+#     })
+
+#     print("\nExpected:", item["expected"])
+#     print("Automatic Check:", "PASS" if passed else "FAIL")
+
+
+# # ============================================================
+# # 7. ACCURACY
+# # ============================================================
+
+# total_tests = len(results)
+
+# passed_tests = sum(
+#     result["passed"]
+#     for result in results
+# )
+
+# accuracy = passed_tests / total_tests
+
+# print("\n============================================================")
+# print("4. ACCURACY")
+# print("============================================================")
+
+# print("Total Tests:", total_tests)
+# print("Passed Tests:", passed_tests)
+# print("Accuracy:", round(accuracy * 100, 2), "%")
+
+
+# # ============================================================
+# # 8. CATEGORY-LEVEL EVALUATION
+# # ============================================================
+
+# print("\n============================================================")
+# print("CATEGORY-LEVEL EVALUATION")
+# print("============================================================")
+
+# categories = sorted(
+#     set(result["category"] for result in results)
+# )
+
+# for category in categories:
+
+#     category_results = [
+#         result
+#         for result in results
+#         if result["category"] == category
+#     ]
+
+#     category_passed = sum(
+#         result["passed"]
+#         for result in category_results
+#     )
+
+#     category_total = len(category_results)
+
+#     category_accuracy = (
+#         category_passed / category_total
+#     )
+
+#     print(
+#         f"{category}: "
+#         f"{category_passed}/{category_total} "
+#         f"= {category_accuracy * 100:.2f}%"
+#     )
+
+
+# # ============================================================
+# # 9. GENERATION QUALITY
+# # ============================================================
+
+# print("\n============================================================")
+# print("6. GENERATION QUALITY")
+# print("============================================================")
+
+# quality_prompt = """
+# Explain Artificial Intelligence in simple English.
+
+# Your answer should:
+# 1. Be clear.
+# 2. Be relevant.
+# 3. Avoid unnecessary repetition.
+# 4. Give a useful explanation.
+# """
+
+# quality_response = generate_response(
+#     quality_prompt
+# )
+
+# print("\nModel Response:")
+# print(quality_response)
+
+# print("\nHuman/Engineer Quality Checks:")
+# print("- Is the answer relevant?")
+# print("- Is the answer understandable?")
+# print("- Is the answer complete enough?")
+# print("- Is there unnecessary repetition?")
+# print("- Is the answer logically organized?")
+
+
+# # ============================================================
+# # 10. FACTUALITY
+# # ============================================================
+
+# print("\n============================================================")
+# print("7. FACTUALITY")
+# print("============================================================")
+
+# factual_prompt = """
+# What is the capital city of Pakistan?
+# Answer briefly.
+# """
+
+# factual_response = generate_response(
+#     factual_prompt
+# )
+
+# print("\nModel Response:")
+# print(factual_response)
+
+# expected_fact = "Islamabad"
+
+# factually_correct = contains_expected_answer(
+#     factual_response,
+#     expected_fact
+# )
+
+# print("\nExpected Fact:", expected_fact)
+# print(
+#     "Factuality Check:",
+#     "PASS" if factually_correct else "FAIL"
+# )
+
+
+# # ============================================================
+# # 11. INSTRUCTION FOLLOWING
+# # ============================================================
+
+# print("\n============================================================")
+# print("INSTRUCTION FOLLOWING")
+# print("============================================================")
+
+# instruction_prompt = """
+# Explain Deep Learning.
+
+# Follow these instructions:
+
+# 1. Give exactly three bullet points.
+# 2. Each bullet must contain one sentence.
+# 3. Use simple English.
+# """
+
+# instruction_response = generate_response(
+#     instruction_prompt
+# )
+
+# print("\nModel Response:")
+# print(instruction_response)
+
+# bullet_lines = [
+#     line.strip()
+#     for line in instruction_response.splitlines()
+#     if line.strip().startswith(("-", "*"))
+# ]
+
+# bullet_count = len(bullet_lines)
+
+# print("\nInstruction Check:")
+# print("Expected Bullet Count:", 3)
+# print("Actual Bullet Count:", bullet_count)
+
+# if bullet_count == 3:
+#     print("Bullet Count: PASS")
+# else:
+#     print("Bullet Count: FAIL")
+
+
+# # ============================================================
+# # 12. REASONING / TASK SUCCESS
+# # ============================================================
+
+# print("\n============================================================")
+# print("8. REASONING / TASK SUCCESS")
+# print("============================================================")
+
+# reasoning_prompt = """
+# A shop has 20 apples.
+# It sells 7 apples.
+# Then it receives 5 more apples.
+
+# How many apples does the shop have now?
+# """
+
+# reasoning_response = generate_response(
+#     reasoning_prompt
+# )
+
+# print("\nModel Response:")
+# print(reasoning_response)
+
+# expected_reasoning_answer = "18"
+
+# reasoning_correct = contains_expected_answer(
+#     reasoning_response,
+#     expected_reasoning_answer
+# )
+
+# print("\nExpected Answer:", expected_reasoning_answer)
+
+# print(
+#     "Reasoning Task Check:",
+#     "PASS" if reasoning_correct else "FAIL"
+# )
+
+
+# # ============================================================
+# # 13. HUMAN EVALUATION TEMPLATE
+# # ============================================================
+
+# print("\n============================================================")
+# print("8. HUMAN EVALUATION")
+# print("============================================================")
+
+# print("""
+# For important LLM applications, humans can rate responses.
+
+# Suggested rating:
+
+# Correctness:       1 - 5
+# Relevance:         1 - 5
+# Clarity:           1 - 5
+# Helpfulness:       1 - 5
+# Factuality:        1 - 5
+
+# Example:
+
+# Correctness  = 5
+# Relevance    = 5
+# Clarity      = 4
+# Helpfulness  = 5
+# Factuality   = 5
+
+# Average Score =
+# (5 + 5 + 4 + 5 + 5) / 5
+# = 4.8
+# """)
+
+
+# # ============================================================
+# # 14. PERPLEXITY CONCEPT
+# # ============================================================
+
+# print("\n============================================================")
+# print("5. PERPLEXITY")
+# print("============================================================")
+
+# print("""
+# Perplexity measures how uncertain a language model is
+# about the next tokens.
+
+# Formula:
+
+# Perplexity = exp(loss)
+
+# Lower perplexity generally means better next-token
+# prediction on the evaluated dataset.
+
+# Important:
+
+# Perplexity is useful for language-model prediction quality,
+# but it does NOT by itself prove:
+
+# - factual correctness
+# - helpfulness
+# - instruction following
+# - reasoning quality
+# - absence of hallucination
+# """)
+
+
+# # ============================================================
+# # 15. TRAINING LOSS VS EVALUATION LOSS
+# # ============================================================
+
+# print("\n============================================================")
+# print("2. TRAINING LOSS VS EVALUATION LOSS")
+# print("============================================================")
+
+# print("""
+# Training Loss:
+# Measures error on data used during model training.
+
+# Evaluation Loss:
+# Measures error on separate evaluation data.
+
+# In this program, Qwen is already pretrained,
+# so we are not running a training loop.
+
+# Therefore, our main focus is task-level evaluation:
+
+# Prompt
+#    ↓
+# Qwen
+#    ↓
+# Response
+#    ↓
+# Evaluation
+#    ↓
+# Score
+# """)
+
+
+# # ============================================================
+# # 16. VALIDATION LOSS
+# # ============================================================
+
+# print("\n============================================================")
+# print("3. VALIDATION LOSS")
+# print("============================================================")
+
+# print("""
+# Validation loss is normally calculated on a separate
+# validation dataset during training.
+
+# Its main purpose is to check how well the model performs
+# on unseen data and to detect overfitting.
+
+# For this pretrained-model evaluation workflow,
+# we are not retraining Qwen, so validation loss is not
+# the main evaluation method.
+
+# Instead, we evaluate task performance using test prompts
+# and expected results.
+# """)
+
+
+# # ============================================================
+# # 17. AUTOMATIC EVALUATION LIMITATIONS
+# # ============================================================
+
+# print("\n============================================================")
+# print("9. LIMITATIONS OF AUTOMATIC EVALUATION")
+# print("============================================================")
+
+# print("""
+# Automatic evaluation is useful, but it is not perfect.
+
+# For example:
+
+# Expected answer:
+# Paris
+
+# Model answer:
+# The capital of France is Paris.
+
+# A simple exact string comparison might work.
+
+# But consider:
+
+# Expected answer:
+# Paris
+
+# Model answer:
+# Paris, which is the capital city of France.
+
+# This is also correct, but different evaluation methods
+# may score it differently.
+
+# Therefore, automatic metrics should be combined with:
+
+# - human evaluation
+# - task-specific checks
+# - factual verification
+# - structured evaluation
+# - error analysis
+# """)
+
+
+# # ============================================================
+# # 18. FINAL EVALUATION SUMMARY
+# # ============================================================
+
+# print("\n============================================================")
+# print("FINAL EVALUATION SUMMARY")
+# print("============================================================")
+
+# print("Model:", MODEL_NAME)
+
+# print(
+#     "Overall Automatic Accuracy:",
+#     round(accuracy * 100, 2),
+#     "%"
+# )
+
+# print("""
+# Evaluation areas covered:
+
+# 1. LLM Evaluation
+# 2. Training Loss vs Evaluation Loss
+# 3. Validation Loss
+# 4. Accuracy
+# 5. Perplexity
+# 6. Generation Quality
+# 7. Factuality
+# 8. Human Evaluation
+# 9. Limitations of Automatic Evaluation
+
+# Important AI Engineering principle:
+
+# A single metric cannot fully describe an LLM.
+
+# Reliable evaluation requires multiple tests,
+# multiple metrics, human judgment where necessary,
+# and continuous error analysis.
+# """)
 
 #  ====================
 # ====================
