@@ -1,0 +1,303 @@
+# HUGGING FACE — COMPLETE PRACTICAL & CONCEPTUAL ROADMAP
+
+## 1. Hugging Face Fundamentals & Ecosystem
+8 topics
+
+1. What is Hugging Face?
+2. Hugging Face Ecosystem
+3. Hugging Face Hub
+4. Models and Model Repositories
+5. Transformers Library
+6. Tokenizers Library
+7. Datasets Library
+8. Spaces and Other HF Tools
+
+## 2. Hugging Face Hub & Model Repositories
+10 topics
+
+1. What is the Hugging Face Model Hub?
+2. Model Repository Structure
+3. Model ID / Repository ID
+4. Model Card
+5. Model Configuration Files
+6. Model Weight Files
+7. Tokenizer Files
+8. Generation Configuration
+9. Model Versions and Revisions
+10. Public, Private and Gated Models
+
+## 3. Hugging Face Transformers Architecture
+10 topics
+
+1. What is the Transformers Library?
+2. Pretrained Model Architecture in HF
+3. AutoConfig
+4. AutoTokenizer
+5. AutoModel
+6. AutoModelForCausalLM
+7. AutoModelForSequenceClassification
+8. Task-Specific Auto Classes
+9. Model Classes vs Auto Classes
+10. How HF Identifies and Loads the Correct Architecture
+https://fr.katestube.com/videos/3629554/my-partner-s-dirty-stepsister-seduced-me-and-gave-me-a-nasty-rail-in-her-pussy-xxx/
+## 4. Pretrained Model Loading & from_pretrained()
+10 topics
+
+1. What is a Pretrained Model in HF?
+2. from_pretrained()
+3. Loading a Model from the Hub
+4. Loading a Tokenizer from the Hub
+5. Loading Model Configuration
+6. Loading Model Weights
+7. Local Model Loading
+8. HF Cache System
+9. Model Revision / Version Selection
+10. Complete from_pretrained() Execution Flow
+
+    ``    ## 5. Hugging Face Tokenizers
+        12 topics
+
+        1. What is the HF Tokenizer?
+        2. Tokenizer Object
+        3. Tokenizer Vocabulary
+        4. input_ids
+        5. attention_mask
+        6. token_type_ids
+        7. Special Tokens
+        8. Padding
+        9. Truncation
+        10. max_length
+        11. return_tensors
+        12. Encoding and Decoding``
+
+## 6. Tokenizer → Tensor Pipeline
+9 topics
+
+1. Raw Text to Token IDs
+2. Token IDs to Tensor
+3. Attention Mask Generation
+4. Padding and Batch Formation
+5. Truncation in Practice
+6. Batch Tokenization
+7. Tensor Shapes
+8. Tokenizer Output Object
+9. Complete Tokenizer Execution Flow
+
+## 7. Hugging Face Model Inputs & Outputs
+10 topics
+
+1. Model Input Structure
+2. input_ids
+3. attention_mask
+4. token_type_ids
+5. Model Output Object
+6. logits
+7. last_hidden_state
+8. hidden_states
+9. attentions
+10. Tensor Shapes and Output Interpretation
+
+## 8. Hugging Face Model Configuration
+10 topics
+
+1. What is model.config?
+2. Model Type
+3. Vocabulary Size
+4. Hidden Size
+5. Number of Layers
+6. Number of Attention Heads
+7. Intermediate Size
+8. Context / Position Configuration
+9. Special Token IDs
+10. Configuration vs Model Weights
+
+## 9. Hugging Face Text Generation
+12 topics
+
+1. What is model.generate()?
+2. Generation Input
+3. Generation Output
+4. max_new_tokens
+5. max_length
+6. do_sample
+7. temperature
+8. top_k
+9. top_p
+10. num_beams
+11. EOS and Padding Configuration
+12. Generation Configuration
+
+## 10. Generation Internals & Decoding Flow
+9 topics
+
+1. Prompt Tokenization
+2. Initial Model Forward Pass
+3. Logits Generation
+4. Next-Token Selection
+5. Feeding the Token Back
+6. Repeated Generation Loop
+7. Stopping Conditions
+8. Token IDs to Text
+9. Complete generate() Execution Flow
+
+## 11. Hugging Face Inference & Device Management
+10 topics
+
+1. Model Inference
+2. model.eval()
+3. torch.no_grad()
+4. torch.inference_mode()
+5. CPU Inference
+6. GPU / CUDA Inference
+7. Model Device vs Tensor Device
+8. .to(device)
+9. device_map
+10. Basic Automatic Device Placement
+
+## 12. Hugging Face Inference Efficiency
+9 topics
+
+1. Inference Memory
+2. Model Weight Memory
+3. Batch Inference
+4. Memory vs Batch Size
+5. Sequence Length and Memory
+6. KV Cache in HF
+7. past_key_values
+8. Prefill and Decode in Practical HF Inference
+9. Measuring Inference Time and Tokens/sec
+
+## 13. Hugging Face Pipelines
+9 topics
+
+1. What is pipeline()?
+2. Pipeline Architecture
+3. Task Selection
+4. Model Selection
+5. Tokenizer Selection
+6. Pipeline Input Processing
+7. Model Inference Inside Pipeline
+8. Post-Processing
+9. Pipeline vs Manual Transformers Code
+
+## 14. Hugging Face Datasets
+11 topics
+
+1. What is Hugging Face Datasets?
+2. load_dataset()
+3. Dataset Object
+4. DatasetDict
+5. Train / Validation / Test Splits
+6. Dataset Features / Columns
+7. Dataset Rows and Examples
+8. Dataset Selection
+9. Dataset Filtering
+10. Dataset Shuffling
+11. Local vs Hub Datasets
+
+## 15. Dataset Processing & map()
+10 topics
+
+1. What is dataset.map()?
+2. Mapping a Processing Function
+3. batched=False
+4. batched=True
+5. Tokenization with map()
+6. Adding New Columns
+7. Removing Columns
+8. Dataset Transformation
+9. Dataset Preprocessing Pipeline
+10. Processed Dataset Inspection
+
+## 16. Dataset → Tokenizer → Model Pipeline
+8 topics
+
+1. Raw Dataset
+2. Dataset Inspection
+3. Preprocessing
+4. Tokenization
+5. input_ids
+6. attention_mask
+7. Model-Ready Dataset
+8. Complete Data-to-Model Pipeline
+
+## 17. Hugging Face Model Saving & Loading
+8 topics
+
+1. Why Save a Model?
+2. save_pretrained()
+3. Saving Model Weights
+4. Saving Configuration
+5. Saving Tokenizer
+6. Loading a Saved Local Model
+7. Local Model Directory Structure
+8. Reproducible Model Loading
+
+## 18. Hugging Face Hub — Model Sharing
+8 topics
+
+1. Local Model → Hub
+2. Repository Creation
+3. Authentication
+4. Uploading Model Files
+5. Uploading Tokenizer
+6. Model Card
+7. Repository Versioning
+8. Downloading / Reusing a Shared Model
+
+## 19. Hugging Face Accelerate — Practical Basics
+7 topics
+
+1. What is Accelerate?
+2. Why Accelerate is Needed
+3. Device Management
+4. CPU / GPU Handling
+5. Accelerator
+6. Preparing Models and Data
+7. Basic Multi-GPU / Distributed Awareness
+
+## 20. Hugging Face Spaces — Practical Awareness
+7 topics
+
+1. What are Hugging Face Spaces?
+2. Spaces Architecture
+3. Gradio with Spaces
+4. Streamlit with Spaces
+5. Model + UI Integration
+6. Basic Space Deployment Flow
+7. Spaces vs Local Application
+
+## 21. Hugging Face CLI & Workflow
+7 topics
+
+1. Hugging Face CLI
+2. Authentication / Login
+3. Model Download
+4. Dataset Download
+5. Repository Operations
+6. Uploading Models / Datasets
+7. Local ↔ Hub Workflow
+
+## 22. Hugging Face End-to-End Practical Architecture
+8 topics
+
+1. Model Discovery
+2. Model Repository Inspection
+3. Tokenizer Loading
+4. Model Loading
+5. Input Preparation
+6. Inference
+7. Generation
+8. Output Processing
+
+## 23. Hugging Face Practical Projects
+8 projects
+
+1. Pretrained Transformer Model Loader
+2. Manual Tokenizer + Model Inference
+3. Pretrained Causal LLM Text Generator
+4. Compare Multiple HF Models
+5. Inspect Model Configuration & Architecture
+6. Dataset → Tokenizer → Model Pipeline
+7. Efficient CPU/GPU Inference Experiment
+8. Complete Hugging Face Mini AI Application
