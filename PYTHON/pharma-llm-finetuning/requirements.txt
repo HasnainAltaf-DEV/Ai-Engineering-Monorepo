@@ -1,0 +1,25 @@
+# Deep Learning
+torch
+
+# Hugging Face Ecosystem
+transformers
+datasets
+tokenizers
+huggingface-hub
+
+# Parameter-Efficient Fine-Tuning
+peft
+
+# Training and Optimization
+accelerate
+
+# Model Serialization
+safetensors
+
+# Data Processing
+numpy
+pandas
+pyarrow
+
+# Progress Monitoring
+tqdm

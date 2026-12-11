@@ -23,7 +23,7 @@
 #         |       |               |       └── Train Selected Layers
 #         |       |               |
 #         |       |               └── PEFT
-#         |       |                       ├── LoRA
+#         |       |                       ├── LoRA == DONE
 #         |       |                       ├── QLoRA
 #         |       |                       ├── DoRA
 #         |       |                       ├── Adapter Layers
@@ -35,7 +35,7 @@
 #         |       |
 #         |       └── B. Data-Level Fine-Tuning
 #         |               |
-#         |               ├── Non-Instruction Fine-Tuning
+#         |               ├── Non-Instruction Fine-Tuning ==DONE
 #         |               └── Instruction Fine-Tuning
 #         |
 #         |
@@ -48,32 +48,3 @@
 #                 |
 #                 └── DPO
                 
-
-import os
-
-project = "pharma-llm-finetuning"
-
-folders = [
-    "data/raw",
-    "data/processed",
-    "src"
-]
-
-files = [
-    "src/prepare_dataset.py",
-    "requirements.txt",
-    "README.md",
-    ".gitignore"
-]
-
-os.makedirs(project, exist_ok=True)
-
-for folder in folders:
-    os.makedirs(os.path.join(project, folder), exist_ok=True)
-
-for file in files:
-    path = os.path.join(project, file)
-    if not os.path.exists(path):
-        open(path, "w").close()
-
-print("Folder structure created successfully!")
