@@ -1,0 +1,68 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# Model weights and checkpoints
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Model cache
+models/*
+!models/.gitkeep
+
+# Training outputs and checkpoints
+outputs/*
+!outputs/.gitkeep
+
+# Hugging Face cache
+.cache/
+huggingface_cache/
+.cache_huggingface/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Dataset files
+# Keep project datasets only if they are intentionally version-controlled.
+# Uncomment the following lines if datasets should not be uploaded.
+# data/raw/*.jsonl
+# data/processed/*.jsonl

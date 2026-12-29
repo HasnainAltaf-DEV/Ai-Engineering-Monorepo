@@ -61,7 +61,6 @@ class DecoderBlock(layers.Layer):
 
         self.norm1 = layers.LayerNormalization()
         self.norm2 = layers.LayerNormalization()
-
     def call(self, x):
 
         # Masked self-attention
@@ -77,7 +76,7 @@ class DecoderBlock(layers.Layer):
 
         # Feed Forward Network
         ffn_output = self.ffn(x)
-
+        
         # Residual connection + LayerNorm
         x = self.norm2(x + ffn_output)
 

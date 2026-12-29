@@ -1,0 +1,23 @@
+# Core deep learning framework
+torch>=2.5.0
+
+# Hugging Face ecosystem
+transformers>=4.46.0
+datasets>=3.0.0
+tokenizers>=0.20.0
+accelerate>=1.0.0
+
+# Direct Preference Optimization
+trl>=0.12.0
+
+# Parameter-efficient fine-tuning
+peft>=0.13.0
+
+# Data handling
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Progress bars and utilities
+tqdm>=4.66.0
+safetensors>=0.4.5
+sentencepiece>=0.2.0

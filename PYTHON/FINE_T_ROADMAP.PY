@@ -4,39 +4,39 @@
 #         |
 #         ├── 1. Pre-Training
 #         |       |
-#         |       ├── Unsupervised Learning
-#         |       ├── Self-Supervised Learning
-#         |       ├── Next Token Prediction
-#         |       └── Output: Base Model
+#         |       ├── Unsupervised Learning == DONE 
+#         |       ├── Self-Supervised Learning == DONE 
+#         |       ├── Next Token Prediction == DONE 
+#         |       └── Output: Base Model == DONE 
 #         |
 #         |
-#         ├── 2. Supervised Fine-Tuning (SFT)
+#         ├── 2. Supervised Fine-Tuning (SFT) == DONE
 #         |       |
-#         |       ├── A. Parameter-Level Fine-Tuning
+#         |       ├── A. Parameter-Level Fine-Tuning == DONE
 #         |       |       |
-#         |       |       ├── Full Fine-Tuning
+#         |       |       ├── Full Fine-Tuning == DONE
 #         |       |       |
-#         |       |       └── Partial Fine-Tuning
+#         |       |       └── Partial Fine-Tuning == DONE 
 #         |       |               |
 #         |       |               ├── Old-School Methods
-#         |       |               |       ├── Freeze Layers
-#         |       |               |       └── Train Selected Layers
+#         |       |               |       ├── Freeze Layers == DONE
+#         |       |               |       └── Train Selected Layers == DONE
 #         |       |               |
 #         |       |               └── PEFT
 #         |       |                       ├── LoRA == DONE
-#         |       |                       ├── QLoRA
-#         |       |                       ├── DoRA
-#         |       |                       ├── Adapter Layers
-#         |       |                       ├── BitFit
-#         |       |                       ├── IA3
-#         |       |                       ├── Prefix Tuning
-#         |       |                       └── Prompt Tuning
+#         |       |                       ├── QLoRA == DONE
+#         |       |                       ├── DoRA == DONE
+#         |       |                       ├── Adapter Layers == DONE
+#         |       |                       ├── BitFit == DONE
+#         |       |                       ├── IA3 == DONE
+#         |       |                       ├── Prefix Tuning == DONE 
+#         |       |                       └── Prompt Tuning == DONE 
 #         |       |
 #         |       |
 #         |       └── B. Data-Level Fine-Tuning
 #         |               |
-#         |               ├── Non-Instruction Fine-Tuning ==DONE
-#         |               └── Instruction Fine-Tuning
+#         |               ├── Non-Instruction Fine-Tuning == DONE
+#         |               └── Instruction Fine-Tuning == DONE
 #         |
 #         |
 #         └── 3. Preference-Based Learning
@@ -46,5 +46,4 @@
 #                 ├── RLHF
 #                 |     └── PPO
 #                 |
-#                 └── DPO
-                
+#                 └── DPO == DPO
